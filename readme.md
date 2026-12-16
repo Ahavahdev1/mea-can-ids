@@ -7,7 +7,7 @@
 ![Research](https://shields.io)
 ![License](https://shields.io)
 
-An ultra-lightweight, deterministic O(1)-time intrusion detection kernel for automotive Controller Area Network (CAN) buses. Powered by the **MEA Automotive Bridge (`AutomotiveCANIDS`)**, combining inverted cross-covariance geometry (Σ⁻¹) and Chebyshev maximum deviation pooling (\(L_{\infty}\)). Designed for bare-metal edge deployment in safety-critical Electronic Control Units (ECUs) without requiring neural accelerators (NPUs) or dynamic memory allocation.
+An ultra-lightweight, deterministic \(O(1)\)-time intrusion detection kernel for automotive Controller Area Network (CAN) buses. Powered by the **MEA Automotive Bridge (`AutomotiveCANIDS`)**, combining inverted cross-covariance geometry (\(\Sigma^{-1}\)) and Chebyshev maximum deviation pooling (\(L_{\infty}\)). Designed for bare-metal edge deployment in safety-critical Electronic Control Units (ECUs) without requiring neural accelerators (NPUs) or dynamic memory allocation.
 
 ---
 
@@ -48,13 +48,14 @@ Prevents the mathematical "dilution effect" of Euclidean averaging when an adver
 \[Z_{\max}^2 = \max_{i \in \{0,\dots,7\}} \left( \frac{(x_i - \mu_i)^2}{\sigma_i^2} \right)\]
 
 ### 3. Normalized Temporal Cadence Variance
-Detects replay attacks and high-frequency bus floods in O(1):
+Detects replay attacks and high-frequency bus floods in \(O(1)\):
 
 \[Z_t^2 = \frac{(\Delta t - \mu_{\Delta t})^2}{\sigma_{\Delta t}^2}\]
 
-### Decision Boundary
+### Adaptive Decision Boundary
+A frame is flagged and dropped if any geometric boundary (\(\theta_M, \theta_Z, \theta_t\)) calibrated by the proprietary MEA engine is violated:
 
-\[\text{Drop}(\mathbf{x}, \Delta t) \iff (D_M^2 > 20.25) \lor (Z_{\max}^2 > 16.00) \lor (Z_t^2 > 14.44)\]
+\[\text{Drop}(\mathbf{x}, \Delta t) \iff (D_M^2 > \theta_M^2) \lor (Z_{\max}^2 > \theta_Z^2) \lor (Z_t^2 > \theta_t^2)\]
 
 ---
 
